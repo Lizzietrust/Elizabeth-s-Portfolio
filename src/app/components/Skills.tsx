@@ -7,7 +7,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-16 bg-gradient-to-b from-slate-900 to-slate-950 w-full"
+      className="py-16 bg-gradient-to-b from-[#0F172A] to-[#0A0F1A] w-full"
     >
       <div className="max-w-6xl mx-auto px-4">
         <motion.div
@@ -16,10 +16,10 @@ const Skills = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h1 className="text-center text-5xl font-bold mb-4 text-violet-200 tracking-tight">
+          <h1 className="text-center text-5xl font-bold mb-4 text-[#C17B4D] tracking-tight">
             Skills & Expertise
           </h1>
-          <p className="text-center text-slate-400 mb-12 max-w-2xl mx-auto">
+          <p className="text-center text-[#94A3B8] mb-12 max-w-2xl mx-auto">
             I focus on new tools and technologies in the frontend area with an
             emphasis on application user experience, ease of maintenance, and
             long term sustainability. I am also a quick learner and always
@@ -36,9 +36,9 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
               viewport={{ once: true }}
-              className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6"
+              className="bg-[#1E293B]/50 border border-[#1E293B] rounded-2xl p-6"
             >
-              <h3 className="text-xl font-semibold text-violet-300 mb-6">
+              <h3 className="text-xl font-semibold text-[#C17B4D] mb-6">
                 {category.category}
               </h3>
               <div className="space-y-4">
@@ -47,17 +47,17 @@ const Skills = () => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{skill.icon}</span>
-                        <span className="text-slate-200 font-medium">
+                        <span className="text-[#F8FAFC] font-medium">
                           {skill.name}
                         </span>
                       </div>
-                      <span className="text-sm text-slate-400">
+                      <span className="text-sm text-[#94A3B8]">
                         {skill.proficiency}%
                       </span>
                     </div>
-                    <div className="w-full bg-slate-700 rounded-full h-2">
+                    <div className="w-full bg-[#1E293B] rounded-full h-2">
                       <motion.div
-                        className="bg-gradient-to-r from-violet-500 to-indigo-500 h-2 rounded-full"
+                        className="bg-gradient-to-r from-[#C17B4D] to-[#A5663C] h-2 rounded-full"
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.proficiency}%` }}
                         transition={{ duration: 1, delay: skillIndex * 0.1 }}
@@ -77,9 +77,9 @@ const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
-          className="mt-12 bg-slate-800/30 border border-slate-700 rounded-2xl p-8"
+          className="mt-12 bg-[#1E293B]/30 border border-[#1E293B] rounded-2xl p-8"
         >
-          <h3 className="text-2xl font-semibold text-violet-300 mb-6 text-center">
+          <h3 className="text-2xl font-semibold text-[#C17B4D] mb-6 text-center">
             Additional Skills & Tools
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -103,10 +103,10 @@ const Skills = () => {
             ].map((skill, index) => (
               <div
                 key={index}
-                className="flex items-center gap-2 p-3 bg-slate-700/50 rounded-lg border border-slate-600 hover:border-violet-500 transition-colors"
+                className="flex items-center gap-2 p-3 bg-[#1E293B]/50 rounded-lg border border-[#1E293B] hover:border-[#C17B4D] transition-colors"
               >
-                <div className="w-2 h-2 bg-violet-400 rounded-full"></div>
-                <span className="text-slate-300 text-sm">{skill}</span>
+                <div className="w-2 h-2 bg-[#C17B4D] rounded-full"></div>
+                <span className="text-[#94A3B8] text-sm">{skill}</span>
               </div>
             ))}
           </div>
