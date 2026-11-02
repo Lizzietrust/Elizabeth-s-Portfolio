@@ -1,14 +1,17 @@
 "use client";
 
 import { socialLinks } from "@/constants";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaTwitter,
-  FaHeart,
-  FaArrowUp,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaTwitter, FaArrowUp } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
+
+const quickLinks = [
+  { name: "About Me", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Testimonials", href: "#testimonials" },
+  { name: "Contact", href: "#contact" },
+];
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -30,7 +33,7 @@ const Footer = () => {
                 className="flex items-center gap-3 text-[#94A3B8] hover:text-[#C17B4D] transition-colors"
               >
                 <IoMdMail className="text-lg" />
-                <span>ohidaelizabeth3@gmail.com</span>
+                <span className="break-all">ohidaelizabeth3@gmail.com</span>
               </a>
               <p className="flex items-center gap-3 text-[#94A3B8]">
                 <span className="w-2 h-2 bg-[#22C55E] rounded-full"></span>
@@ -40,45 +43,30 @@ const Footer = () => {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <nav aria-label="Footer">
             <h3 className="text-xl font-bold text-[#C17B4D] mb-4">
               Quick Links
             </h3>
             <div className="space-y-2">
-              <a
-                href="#about"
-                className="block text-[#94A3B8] hover:text-[#C17B4D] transition-colors"
-              >
-                About Me
-              </a>
-              <a
-                href="#skills"
-                className="block text-[#94A3B8] hover:text-[#C17B4D] transition-colors"
-              >
-                Skills
-              </a>
-              <a
-                href="#experience"
-                className="block text-[#94A3B8] hover:text-[#C17B4D] transition-colors"
-              >
-                Experience
-              </a>
-              <a
-                href="#projects"
-                className="block text-[#94A3B8] hover:text-[#C17B4D] transition-colors"
-              >
-                Projects
-              </a>
+              {quickLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="block text-[#94A3B8] hover:text-[#C17B4D] transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
             </div>
-          </div>
+          </nav>
 
           {/* Social Links */}
           <div>
             <h3 className="text-xl font-bold text-[#C17B4D] mb-4">Follow Me</h3>
             <div className="flex gap-4">
-              {socialLinks.map((social, index) => (
+              {socialLinks.map((social) => (
                 <a
-                  key={index}
+                  key={social.name}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -110,7 +98,7 @@ const Footer = () => {
               how I can contribute to your next project.
             </p>
             <a
-              href="mailto:ohidaelizabeth3@gmail.com?subject=Frontend Developer Opportunity"
+              href="mailto:ohidaelizabeth3@gmail.com?subject=Frontend%20Developer%20Opportunity"
               className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#C17B4D] to-[#A5663C] text-white font-semibold rounded-full hover:from-[#D48B5A] hover:to-[#B87646] transition-all duration-200 hover:scale-105"
             >
               Start a Conversation <IoMdMail />
@@ -121,7 +109,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-[#1E293B] pt-8 flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center gap-2 text-[#94A3B8] mb-4 md:mb-0">
-            <span>© 2024 Elizabeth Ohida. </span>
+            <span>© {new Date().getFullYear()} Elizabeth Ohida.</span>
           </div>
 
           <button
