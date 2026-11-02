@@ -4,6 +4,11 @@ import React, { useState } from "react";
 import { FaPhone } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 
+const EMAIL = "ohidaelizabeth3@gmail.com";
+
+const inputClass =
+  "w-full px-4 py-3 bg-[#1E293B] border border-[#1E293B] rounded-lg text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#C17B4D] transition-colors";
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -17,9 +22,18 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const mailtoLink = `mailto:ohidaelizabeth3@gmail.com?subject=Frontend Developer Inquiry from ${formData.name}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
-  )}`;
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); // browser has already validated required/type=email
+
+    const subject = encodeURIComponent(
+      `Frontend Developer Inquiry from ${formData.name.trim()}`,
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`,
+    );
+
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  };
 
   return (
     <section
@@ -28,9 +42,9 @@ const Contact = () => {
     >
       <div className="max-w-4xl mx-auto md:px-4">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold mb-4 text-[#C17B4D] tracking-tight">
+          <h2 className="text-5xl font-bold mb-4 text-[#C17B4D] tracking-tight">
             Let&apos;s Work Together
-          </h1>
+          </h2>
           <p className="text-[#94A3B8] max-w-2xl mx-auto">
             I&apos;m always excited to discuss new opportunities and collaborate
             on interesting projects. Whether you have a specific project in mind
@@ -46,7 +60,7 @@ const Contact = () => {
             </h3>
             <div className="space-y-6">
               <a
-                href="mailto:ohidaelizabeth3@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="flex items-center gap-4 text-lg text-[#F8FAFC] hover:text-[#C17B4D] transition-colors font-medium group"
                 aria-label="Send me an email"
               >
@@ -55,9 +69,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <div className="font-semibold">Email</div>
-                  <div className="text-[#94A3B8]">
-                    ohidaelizabeth3@gmail.com
-                  </div>
+                  <div className="text-[#94A3B8] break-all">{EMAIL}</div>
                 </div>
               </a>
               <a
@@ -81,53 +93,70 @@ const Contact = () => {
             <h3 className="text-2xl font-bold text-[#C17B4D] mb-6">
               Send a Message
             </h3>
-            <div className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[#F8FAFC] text-sm font-medium mb-2">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-[#F8FAFC] text-sm font-medium mb-2"
+                >
                   Name
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#1E293B] border border-[#1E293B] rounded-lg text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#C17B4D] transition-colors"
+                  required
+                  autoComplete="name"
+                  className={inputClass}
                   placeholder="Your name"
                 />
               </div>
               <div>
-                <label className="block text-[#F8FAFC] text-sm font-medium mb-2">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-[#F8FAFC] text-sm font-medium mb-2"
+                >
                   Email
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#1E293B] border border-[#1E293B] rounded-lg text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#C17B4D] transition-colors"
+                  required
+                  autoComplete="email"
+                  className={inputClass}
                   placeholder="your.email@example.com"
                 />
               </div>
               <div>
-                <label className="block text-[#F8FAFC] text-sm font-medium mb-2">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[#F8FAFC] text-sm font-medium mb-2"
+                >
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={4}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#1E293B] border border-[#1E293B] rounded-lg text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#C17B4D] transition-colors resize-none"
+                  required
+                  className={`${inputClass} resize-none`}
                   placeholder="Tell me about your project..."
-                ></textarea>
+                />
               </div>
-              <a
-                href={mailtoLink}
-                className="block w-full text-center px-6 py-3 bg-gradient-to-r from-[#C17B4D] to-[#A5663C] text-white font-semibold rounded-lg hover:from-[#D48B5A] hover:to-[#B87646] transition-all duration-200 hover:scale-105"
+              <button
+                type="submit"
+                className="block w-full text-center px-6 py-3 bg-gradient-to-r from-[#C17B4D] to-[#A5663C] text-white font-semibold rounded-lg hover:from-[#D48B5A] hover:to-[#B87646] transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#C17B4D]"
               >
                 Send Message
-              </a>
-            </div>
+              </button>
+            </form>
           </div>
         </div>
 
